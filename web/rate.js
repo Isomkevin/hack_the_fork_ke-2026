@@ -1,82 +1,162 @@
-// Taste Partner rating form: a 5-point facial hedonic scale, works on any phone.
+// Taste Partner rating form: blind codes, per-taster serving order, English/Swahili,
+// and an offline queue (ratings are kept on the phone and synced when the network returns).
 const $ = (id) => document.getElementById(id);
-const FACES = [["😖", "hate"], ["🙁", "dislike"], ["😐", "okay"], ["🙂", "like"], ["😋", "love"]];
+const QUEUE_KEY = "mseto-queue";
+const T = {
+  en: {
+    title: "Taste Partner rating", enterCode: "Session code (from the organiser)", start: "Start",
+    tasterNo: "Taster number", ageGroup: "Taster is", adult: "An adult", child: "A child",
+    consent: "Written consent from the school and parents is in place for this child.",
+    begin: "Begin tasting", order: "Serving order for this taster:", sample: "Sample",
+    q1: "1. How does it taste?", q2: "2. How is the texture?", q3: "3. Would you eat it again?",
+    save: "Save and go to next sample", thanks: "Asante! All samples rated. 🎉", nextTaster: "Next taster",
+    faces: ["hate", "dislike", "okay", "like", "love"],
+    allergy: (a) => `These samples may contain ${a}. I asked the taster: no ${a} allergy.`,
+    noAllergy: "I asked the taster about food allergies.",
+    offline: (n) => `Offline: ${n} rating(s) saved on this phone. They will sync automatically.`,
+    synced: "All ratings synced.", unknown: "Session code not found.", answerAll: "Please answer all three questions.",
+    needAllergy: "Please confirm the allergy check.", needConsent: "Children can only taste with written consent.",
+    panel: (p, n) => `Panel: ${p} · ${n} tasters`,
+  },
+  sw: {
+    title: "Fomu ya kuonja", enterCode: "Namba ya kikao (kutoka kwa mratibu)", start: "Anza",
+    tasterNo: "Namba ya anayeonja", ageGroup: "Anayeonja ni", adult: "Mtu mzima", child: "Mtoto",
+    consent: "Idhini ya maandishi kutoka shule na wazazi ipo kwa mtoto huyu.",
+    begin: "Anza kuonja", order: "Mpangilio wa sampuli kwa mtu huyu:", sample: "Sampuli",
+    q1: "1. Ladha ikoje?", q2: "2. Ulaini/ugumu ukoje?", q3: "3. Ungekula tena?",
+    save: "Hifadhi, endelea sampuli inayofuata", thanks: "Asante! Sampuli zote zimeonjwa. 🎉", nextTaster: "Anayefuata",
+    faces: ["sipendi kabisa", "sipendi", "sawa", "napenda", "napenda sana"],
+    allergy: (a) => `Sampuli hizi zinaweza kuwa na ${a}. Nimemuuliza: hana mzio wa ${a}.`,
+    noAllergy: "Nimemuuliza anayeonja kuhusu mzio wa chakula.",
+    offline: (n) => `Hakuna mtandao: tathmini ${n} zimehifadhiwa kwenye simu. Zitatumwa zenyewe.`,
+    synced: "Tathmini zote zimetumwa.", unknown: "Namba ya kikao haijapatikana.", answerAll: "Tafadhali jibu maswali yote matatu.",
+    needAllergy: "Tafadhali thibitisha swali la mzio.", needConsent: "Watoto wanaonja tu kwa idhini ya maandishi.",
+    panel: (p, n) => `Kundi: ${p} · watu ${n}`,
+  },
+};
+const ALLERGEN_SW = { groundnut: "njugu karanga", soy: "soya" };
+const FACES = ["😖", "🙁", "😐", "🙂", "😋"];
+let lang = localStorage.getItem("mseto-lang") || "en";
+let session = null, order = [], step = 0;
 const answers = {};
-let NAMES = {}, ALLERGENS = {};
-let blends = [];
 
-document.querySelectorAll(".faces").forEach((box) => {
+function t(key, ...args) { const v = T[lang][key]; return typeof v === "function" ? v(...args) : v; }
+function applyLang() {
+  document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
+  document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+  document.querySelectorAll(".faces").forEach(renderFaces);
+  if (session) { $("panel-info").textContent = t("panel", session.panel, session.n_tasters); setAllergyText(); }
+  showQueue();
+}
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("mseto-lang", lang); applyLang(); }));
+
+function renderFaces(box) {
   const q = box.dataset.q;
-  box.innerHTML = FACES.map(([f, w], i) => `<button type="button" data-v="${i + 1}">${f}<small>${w}</small></button>`).join("");
-  box.querySelectorAll("button").forEach((b) =>
-    b.addEventListener("click", () => {
-      answers[q] = Number(b.dataset.v);
-      box.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
-    })
-  );
-});
-
-const recipeText = (shares) =>
-  Object.entries(shares).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${Math.round(v * 100)}% ${NAMES[k] || k}`).join(" · ");
-
-function selected() {
-  return blends[Number($("blend").value)];
+  box.innerHTML = FACES.map((f, i) => `<button type="button" data-v="${i + 1}" class="${answers[q] === i + 1 ? "on" : ""}">${f}<small>${t("faces")[i]}</small></button>`).join("");
+  box.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { answers[q] = Number(b.dataset.v); renderFaces(box); }));
 }
 
-function showBlend() {
-  const b = selected();
-  if (!b) return;
-  $("recipe").textContent = recipeText(b.shares);
-  const allergens = [...new Set(Object.keys(b.shares).map((k) => ALLERGENS[k]).filter(Boolean))];
-  $("allergy").hidden = allergens.length === 0;
-  $("allergy-ok").checked = false;
-  $("allergy-text").textContent = `This blend contains ${allergens.join(" and ")}. I confirmed the taster has no ${allergens.join(" or ")} allergy.`;
+function setAllergyText() {
+  const a = session.allergens.map((x) => (lang === "sw" ? ALLERGEN_SW[x] || x : x)).join(lang === "sw" ? " au " : " or ");
+  $("allergy-text").textContent = a ? t("allergy", a) : t("noAllergy");
 }
 
-async function init() {
-  const ing = await (await fetch("/api/ingredients")).json();
-  ing.ingredients.forEach((i) => { NAMES[i.id] = i.name; ALLERGENS[i.id] = i.allergen; });
-
-  const params = new URLSearchParams(location.search);
-  if (params.get("b") && params.get("s")) {
-    blends.push({ blend_id: params.get("b"), shares: JSON.parse(params.get("s")) });
-  } else {
-    // No blend in the link: offer the current next-trial suggestions.
-    const res = await (await fetch("/api/optimise", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })).json();
-    blends = (res.next_trials || []).map((t) => ({ blend_id: t.blend_id, shares: t.shares, role: t.role }));
+// ---------- offline queue ----------
+const queue = () => JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+const setQueue = (q) => localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
+function showQueue() {
+  const n = queue().length;
+  $("net").hidden = n === 0 && navigator.onLine;
+  $("net").className = "banner " + (n ? "offline" : "ok");
+  $("net").textContent = n ? t("offline", n) : t("synced");
+}
+async function flush() {
+  let q = queue();
+  const remaining = [];
+  for (const item of q) {
+    try {
+      const r = await fetch("/api/ratings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(item) });
+      if (!r.ok && r.status >= 500) remaining.push(item);
+    } catch { remaining.push(item); }
   }
-  $("blend").innerHTML = blends.map((b, i) => `<option value="${i}">${b.role ? b.role + ": " : ""}${b.blend_id}</option>`).join("");
-  $("blend").addEventListener("change", showBlend);
-  $("panel").value = localStorage.getItem("mseto-panel") || "";
-  showBlend();
+  setQueue(remaining);
+  showQueue();
+}
+window.addEventListener("online", flush);
+setInterval(flush, 20000);
+
+// ---------- flow ----------
+async function loadSession(sid) {
+  try {
+    const r = await fetch(`/api/sessions/${encodeURIComponent(sid)}`);
+    if (!r.ok) throw new Error(t("unknown"));
+    session = await r.json();
+    localStorage.setItem("mseto-session-" + session.id, JSON.stringify(session));
+  } catch (e) {
+    const cached = localStorage.getItem("mseto-session-" + sid.toUpperCase());
+    if (!cached) return alert(e.message || t("unknown"));
+    session = JSON.parse(cached);
+  }
+  localStorage.setItem("mseto-last-session", session.id);
+  $("panel-info").textContent = t("panel", session.panel, session.n_tasters);
+  $("age").value = session.audience;
+  $("consent-row").hidden = session.audience !== "child";
+  setAllergyText();
+  $("step-session").hidden = true;
+  $("step-taster").hidden = false;
+}
+$("load").addEventListener("click", () => { const v = $("sid").value.trim().toUpperCase(); if (v) loadSession(v); });
+$("age").addEventListener("change", () => ($("consent-row").hidden = $("age").value !== "child"));
+
+$("begin").addEventListener("click", () => {
+  if (!$("allergy-ok").checked) return alert(t("needAllergy"));
+  if ($("age").value === "child" && !$("consent-ok").checked) return alert(t("needConsent"));
+  const n = Math.max(1, Number($("taster").value) || 1);
+  order = session.orders[(n - 1) % session.orders.length];
+  step = 0;
+  $("step-taster").hidden = true;
+  $("step-rate").hidden = false;
+  showSample();
+});
+
+function showSample() {
+  Object.keys(answers).forEach((k) => delete answers[k]);
+  document.querySelectorAll(".faces").forEach(renderFaces);
+  $("order").innerHTML = order.map((c, i) => `<span class="${i < step ? "done" : i === step ? "now" : ""}">${c}</span>`).join("");
+  $("cur-code").textContent = order[step];
+  window.scrollTo({ top: 0 });
 }
 
-$("submit").addEventListener("click", async () => {
-  const b = selected();
-  const panel = $("panel").value.trim();
-  if (!panel) return alert("Please enter the panel name.");
-  if (!$("allergy").hidden && !$("allergy-ok").checked) return alert("Please confirm the allergy check first.");
-  if (!answers.taste || !answers.texture || !answers.again) return alert("Please answer all three questions.");
-  localStorage.setItem("mseto-panel", panel);
-  const res = await fetch("/api/ratings", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ blend_id: b.blend_id, shares: b.shares, panel, ...answers, source: "measured" }),
-  });
-  if (!res.ok) return alert("Could not save: " + (await res.text()));
-  const data = await res.json();
-  const m = data.taste_model;
-  $("model-after").textContent = `The taste model now learns from ${m.n_ratings} ratings (${m.n_measured} measured).`;
-  $("form").hidden = true;
-  $("thanks").hidden = false;
+$("save").addEventListener("click", async () => {
+  if (!answers.taste || !answers.texture || !answers.again) return alert(t("answerAll"));
+  const item = {
+    session_id: session.id, sample_code: order[step], panel: session.panel,
+    age_group: $("age").value, consent: $("age").value === "child" ? $("consent-ok").checked : true,
+    taste: answers.taste, texture: answers.texture, again: answers.again, source: "measured",
+    client_id: `${session.id}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+  };
+  setQueue([...queue(), item]);
+  await flush();
+  step += 1;
+  if (step < order.length) return showSample();
+  $("step-rate").hidden = true;
+  $("step-done").hidden = false;
+  $("sync-info").textContent = queue().length ? t("offline", queue().length) : t("synced");
 });
 
-$("again-btn").addEventListener("click", () => {
-  Object.keys(answers).forEach((k) => delete answers[k]);
-  document.querySelectorAll(".faces button").forEach((x) => x.classList.remove("on"));
+$("next-taster").addEventListener("click", () => {
+  $("taster").value = Number($("taster").value) + 1;
   $("allergy-ok").checked = false;
-  $("thanks").hidden = true;
-  $("form").hidden = false;
+  $("consent-ok").checked = false;
+  $("step-done").hidden = true;
+  $("step-taster").hidden = false;
 });
 
-init();
+// ---------- start ----------
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+applyLang();
+flush();
+const params = new URLSearchParams(location.search);
+const startId = params.get("s") || "";
+if (startId) { $("sid").value = startId; loadSession(startId.toUpperCase()); }
+else if (localStorage.getItem("mseto-last-session")) $("sid").value = localStorage.getItem("mseto-last-session");

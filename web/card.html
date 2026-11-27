@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mseto Lab: cooking card</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="noprint"><button onclick="window.print()" style="max-width:260px">Print / save as PDF</button></div>
+<div class="doc" id="doc">Loading…</div>
+<script>
+const s = new URLSearchParams(location.search).get("s");
+const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+fetch(`/api/sessions/${encodeURIComponent(s)}/card`).then((r) => r.json()).then((d) => {
+  if (!d.cards) { document.getElementById("doc").textContent = "Unknown session."; return; }
+  const p = d.session;
+  let h = `<h1>Mseto Lab: cooking card · kadi ya kupika</h1>
+    <div class="muted">Session / Kikao <b class="code">${esc(p.id)}</b> · ${esc(p.panel)} · ${p.n_tasters} tasters / wanaoonja · ${esc(d.format)} / ${esc(d.format_sw)}</div>
+    <h2>Rules · Kanuni</h2><div class="two"><ol>${d.rules_en.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><ol>${d.rules_sw.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>`;
+  d.cards.forEach((c, i) => {
+    h += `<div class="${i ? "pagebreak" : ""}"><h2>Sample / Sampuli <span class="code">${esc(c.code)}</span></h2>
+      ${c.allergy_en ? `<div class="banner offline">${esc(c.allergy_en)}<br/>${esc(c.allergy_sw)}</div>` : ""}
+      <table><thead><tr><th>Ingredient</th><th>Kiambato</th><th>Buy / Nunua (g)</th></tr></thead><tbody>
+      ${c.shopping.map((x) => `<tr><td>${esc(x.ingredient)}</td><td>${esc(x.ingredient_sw)}</td><td><b>${x.grams}</b></td></tr>`).join("")}</tbody></table>
+      <div class="two"><div><b>Steps</b><ol>${c.steps_en.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div>
+      <div><b>Hatua</b><ol>${c.steps_sw.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></div></div></div>`;
+  });
+  h += `<p class="muted">Quantities include 20% extra (about ${d.total_dry_g_per_sample} g dry per sample). ${esc(d.label)}</p>`;
+  document.getElementById("doc").innerHTML = h;
+});
+</script>
+</body>
+</html>

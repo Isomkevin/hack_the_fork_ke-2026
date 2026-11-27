@@ -10,96 +10,179 @@
 <header>
   <h1>Mseto Lab</h1>
   <span class="tag">AI blend design for affordable, complete-protein legume products · Hack the Fork Nairobi 2026 · Track 2</span>
-  <a href="/rate">Taste Partner rating form →</a>
+  <a href="/rate" target="_blank">Taste Partner rating form →</a>
 </header>
+<nav class="tabs" id="tabs">
+  <button data-tab="design" class="on">1 · Design</button>
+  <button data-tab="tasting">2 · Tasting round</button>
+  <button data-tab="learning">3 · Learning</button>
+  <button data-tab="impact">4 · Impact</button>
+  <button data-tab="sources">Sources</button>
+</nav>
 
 <main>
   <aside>
     <div class="card">
-      <h2>1. Set your targets</h2>
+      <h2>Targets</h2>
+      <label>Product format</label>
+      <select id="format">
+        <option value="flour">Milled blend (flour for porridge / ugali)</option>
+        <option value="whole">Ready-to-cook whole blend (githeri-style)</option>
+      </select>
+      <label>Predict taste for</label>
+      <select id="audience">
+        <option value="child">Children</option>
+        <option value="adult">Adults</option>
+      </select>
       <label>Min protein per portion <span class="val" id="v-protein"></span></label>
       <input type="range" id="protein" min="8" max="30" step="0.5" value="15" />
       <label>Min protein quality (PDCAAS) <span class="val" id="v-pdcaas"></span></label>
-      <input type="range" id="pdcaas" min="0.5" max="0.95" step="0.01" value="0.85" />
-      <label>Max cost per portion (KES) <span class="val" id="v-cost"></span></label>
+      <input type="range" id="pdcaas" min="0.5" max="0.95" step="0.01" value="0.75" />
+      <label>Max all-in cost per portion <span class="val" id="v-cost"></span></label>
       <input type="range" id="cost" min="5" max="60" step="0.5" value="25" />
-      <label>Portion size, dry (g) <span class="val" id="v-portion"></span></label>
+      <label>Portion size, dry <span class="val" id="v-portion"></span></label>
       <input type="range" id="portion" min="50" max="200" step="5" value="100" />
-      <label>Processing cost (KES/kg, assumed) <span class="val" id="v-proc"></span></label>
-      <input type="range" id="proc" min="0" max="80" step="1" value="20" />
+      <details>
+        <summary>Costs (assumptions, editable)</summary>
+        <label>Processing (KES/kg) <span class="val" id="v-proc"></span></label>
+        <input type="range" id="proc" min="0" max="80" step="1" value="25" />
+        <label>Cooking fuel (KES/hour per 100 portions) <span class="val" id="v-fuel"></span></label>
+        <input type="range" id="fuel" min="0" max="600" step="10" value="150" />
+      </details>
       <h3>Allergens</h3>
       <div class="check"><input type="checkbox" id="no-groundnut" /> <span>Exclude groundnut</span></div>
       <div class="check"><input type="checkbox" id="no-soy" /> <span>Exclude soy</span></div>
+      <details>
+        <summary>Ingredients: your stock limits and prices</summary>
+        <table class="ing-table">
+          <thead><tr><th>Use</th><th>Ingredient</th><th>Min %</th><th>Max %</th><th>KES/kg</th></tr></thead>
+          <tbody id="ing-rows"></tbody>
+        </table>
+        <p class="muted">Edited prices are labelled USER-ENTERED. Sourced prices show their date.</p>
+      </details>
       <button id="run">Design blends</button>
-      <p class="muted" style="margin-top:10px">Protein quality is scored against the FAO/WHO amino-acid pattern for children aged 2–5.</p>
     </div>
-
     <div class="card">
       <h2>Taste model</h2>
       <div id="model-info" class="muted">Loading…</div>
     </div>
-
-    <div class="card">
-      <h2>Data labels</h2>
-      <table class="datalabels">
-        <tr><td>Composition</td><td id="lab-comp">—</td></tr>
-        <tr><td>Amino acids</td><td id="lab-aa">—</td></tr>
-        <tr><td>Reference pattern</td><td id="lab-ref">—</td></tr>
-        <tr><td>Prices</td><td id="lab-price">—</td></tr>
-        <tr><td>Processing cost</td><td>ASSUMED</td></tr>
-        <tr><td>Taste ratings</td><td id="lab-ratings">—</td></tr>
-      </table>
-      <p class="muted">Every number carries one of four labels: measured, sourced, assumed or synthetic. See data/README.md.</p>
-    </div>
   </aside>
 
   <section>
-    <div class="card">
-      <p class="msg" id="message">Set targets and press <b>Design blends</b>.</p>
-      <div class="kpis" id="kpis"></div>
-    </div>
-
-    <div class="card">
-      <h2>2. Trade-offs: protein quality vs cost (bubble colour = predicted liking)</h2>
-      <div id="chart"></div>
-      <p class="legend">Each dot is a blend that meets every target. Grey diamond = githeri-style 50/50 beans and maize, for comparison. Click a dot or a row to open the blend.</p>
-    </div>
-
-    <div class="card">
-      <h2>3. Next tasting round: what the Taste Partner should cook</h2>
-      <div class="trials" id="trials"></div>
-    </div>
-
-    <div class="card">
-      <h2>Candidate blends</h2>
-      <table>
-        <thead><tr><th>Blend</th><th>Protein g</th><th>PDCAAS</th><th>Quality protein g</th><th>KES / portion</th><th>Quality g / KES</th><th>Liking (1–5)</th><th>Allergens</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-
-    <div class="card" id="detail" hidden>
-      <h2 id="d-title">Blend</h2>
-      <div class="grid2">
-        <div>
-          <h3>Recipe</h3>
-          <div id="d-recipe"></div>
-          <h3>Amino-acid scores vs child reference (1.0 = meets need)</h3>
-          <div id="d-aa"></div>
-        </div>
-        <div>
-          <h3>Nutrition per portion</h3>
-          <div class="label-box" id="d-label"></div>
-          <h3>Predicted liking</h3>
-          <div id="d-liking"></div>
-          <button class="secondary" id="d-spec">Generate spec sheet</button>
-          <div id="d-explain" class="explain" hidden></div>
+    <!-- DESIGN -->
+    <div class="tab" id="tab-design">
+      <div class="card">
+        <p class="msg" id="message">Set targets and press <b>Design blends</b>.</p>
+        <div class="kpis" id="kpis"></div>
+      </div>
+      <div class="card">
+        <h2>Trade-offs: protein quality vs all-in cost (colour = predicted liking)</h2>
+        <div id="chart"></div>
+        <p class="legend">Each dot meets every target. Grey diamond = githeri 50/50 beans and maize as schools buy and cook it today. Click a dot or row.</p>
+      </div>
+      <div class="card">
+        <h2>Next tasting round: what the Taste Partner should cook</h2>
+        <div class="trials" id="trials"></div>
+        <button class="secondary" id="to-tasting" style="max-width:320px">Set up a blind tasting with these 3 →</button>
+      </div>
+      <div class="card">
+        <h2>Candidate blends</h2>
+        <table>
+          <thead><tr><th>Blend</th><th>Protein g</th><th>PDCAAS</th><th>Quality protein g</th><th>KES / portion</th><th>Quality g / KES</th><th>Cook</th><th>Liking</th><th>Allergens</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="card" id="detail" hidden>
+        <h2 id="d-title">Blend</h2>
+        <div class="grid2">
+          <div>
+            <h3>Recipe</h3><div id="d-recipe"></div>
+            <h3>Amino-acid scores vs child reference (1.0 = meets need)</h3><div id="d-aa"></div>
+          </div>
+          <div>
+            <h3>Nutrition per portion</h3><div class="label-box" id="d-label"></div>
+            <h3>Minerals, cooking and cost</h3><div class="label-box" id="d-more"></div>
+            <h3>Predicted liking</h3><div id="d-liking"></div>
+            <div class="btnrow">
+              <button class="secondary" id="d-spec">Explain this blend</button>
+              <button class="secondary" id="d-tender">Tender sheet (PDF)</button>
+              <button class="secondary" id="d-impact">Impact →</button>
+            </div>
+            <div id="d-explain" class="explain" hidden></div>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- TASTING -->
+    <div class="tab" id="tab-tasting" hidden>
+      <div class="card">
+        <h2>Blind tasting round with a Taste Partner</h2>
+        <p class="muted">Each blend gets a random 3-digit code and each taster a different serving order, so neither tasters nor servers know which recipe is which. The cook gets an English and Swahili cooking card.</p>
+        <div id="t-blends" class="muted">Design blends first: the 3 suggested blends are used.</div>
+        <div class="grid3">
+          <div><label>Panel name</label><input type="text" id="t-panel" placeholder="e.g. UoN cafeteria, 27 Nov" /></div>
+          <div><label>Tasters</label><select id="t-audience"><option value="adult">Adults</option><option value="child">Children (consent required)</option></select></div>
+          <div><label>Number of tasters</label><input type="number" id="t-n" value="12" min="1" max="200" /></div>
+          <div><label>Tasting portion, dry g</label><input type="number" id="t-portion" value="40" min="5" max="200" /></div>
+        </div>
+        <button id="t-create" style="max-width:320px">Create tasting session</button>
+      </div>
+      <div class="card" id="t-result" hidden>
+        <h2>Session <span id="t-code" class="code"></span></h2>
+        <p>Tasters open <b id="t-url"></b> on their phone and enter the session code. Ratings save on the phone even without Wi-Fi and sync later.</p>
+        <div class="btnrow">
+          <a class="btn" id="t-card" target="_blank">Open cooking card (EN/SW) →</a>
+          <a class="btn" id="t-rate" target="_blank">Open rating form →</a>
+        </div>
+        <h3>Code sheet: keep this away from tasters</h3>
+        <table><thead><tr><th>Code</th><th>Blend</th><th>Role</th></tr></thead><tbody id="t-codes"></tbody></table>
+      </div>
+    </div>
+
+    <!-- LEARNING -->
+    <div class="tab" id="tab-learning" hidden>
+      <div class="card">
+        <h2>Does each tasting round make the model better?</h2>
+        <div id="curve"></div>
+        <p class="legend">The model is trained on the first N ratings (in time order) and tested on every later rating it has not seen. Lower is better. Error is in liking points on the 1–5 scale.</p>
+      </div>
+      <div class="card">
+        <h2>Before vs after the latest round</h2>
+        <p class="muted" id="ba-note"></p>
+        <table><thead><tr><th>Blend</th><th>Before: liking ± uncertainty</th><th>Rank</th><th>After</th><th>Rank</th><th>Uncertainty change</th></tr></thead><tbody id="ba-rows"></tbody></table>
+      </div>
+      <div class="card"><h2>Ratings collected</h2><div id="ratings-summary" class="muted"></div></div>
+    </div>
+
+    <!-- IMPACT -->
+    <div class="tab" id="tab-impact" hidden>
+      <div class="card">
+        <h2>Impact for a feeding programme</h2>
+        <p class="muted" id="i-blend">Select a blend on the Design tab first.</p>
+        <div class="grid3">
+          <div><label>Learners fed</label><input type="number" id="i-learners" value="1000" min="1" /></div>
+          <div><label>Age band</label><select id="i-age"><option value="4-8">4–8 years (19 g protein/day)</option><option value="9-13">9–13 years (34 g/day)</option><option value="1-3">1–3 years (13 g/day)</option><option value="adult">Adults (46 g/day)</option></select></div>
+          <div><label>School days per term (assumed)</label><input type="number" id="i-days" value="65" min="1" max="120" /></div>
+          <div><label>Terms per year</label><input type="number" id="i-terms" value="3" min="1" max="4" /></div>
+        </div>
+        <button id="i-run" style="max-width:320px">Calculate impact</button>
+      </div>
+      <div id="i-out" hidden>
+        <div class="card"><h2>Per child</h2><div class="kpis" id="i-child"></div></div>
+        <div class="card"><h2>Programme, per year</h2><div class="kpis" id="i-prog"></div><div id="i-vs" class="muted" style="margin-top:10px"></div></div>
+        <div class="card"><h2>Climate: the same protein from this blend vs animal sources (kg CO₂e per year)</h2><div id="i-ghg"></div><p class="legend" id="i-ghg-note"></p></div>
+      </div>
+    </div>
+
+    <!-- SOURCES -->
+    <div class="tab" id="tab-sources" hidden>
+      <div class="card"><h2>Where every number comes from</h2><div id="src-list"></div></div>
+      <div class="card"><h2>Ingredient data labels</h2><div id="src-ing" style="overflow-x:auto"></div></div>
+    </div>
   </section>
 </main>
-<footer>Mseto Lab · built at Hack the Fork Nairobi 2026 · data labels in data/README.md · not a substitute for lab validation</footer>
+<footer>Mseto Lab · Hack the Fork Nairobi 2026 · every number labelled measured, sourced, assumed or synthetic · not a substitute for lab validation</footer>
 <script src="/static/app.js"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 """Active learning: choose which 3 blends the Taste Partner should cook next.
 
 - Best bet: the highest predicted liking (exploit).
-- Safe choice: the highest lower bound (mean − std), which is least likely to disappoint.
-- Learning blend: where the model is most uncertain across the whole feasible space
-  (explore), so its ratings teach the model the most.
+- Safe choice: the highest lower bound (mean − uncertainty), the least likely to disappoint.
+- Learning blend: the most informative to taste: high model uncertainty and far from any
+  blend already tasted (explore), so its ratings teach the model the most.
 The three must differ meaningfully, so a tasting round never wastes a slot.
 """
 
@@ -25,34 +25,54 @@ def _expected_improvement(mu: float, sd: float, best: float, xi: float = 0.05) -
     return (mu - best - xi) * cdf + sd * pdf
 
 
-def pick_next(blends: list[dict], best_observed: float | None, explore: list[dict] | None = None) -> list[dict]:
+def novelty(shares: dict[str, float], tasted: list[dict[str, float]]) -> float:
+    """0 = identical to a blend already tasted, 1 = shares nothing with any tasted blend."""
+    return min((distance(shares, t) for t in tasted), default=1.0)
+
+
+def pick_next(blends: list[dict], best_observed: float | None, explore: list[dict] | None = None, tasted: list[dict] | None = None) -> list[dict]:
     if not blends:
         return []
     best = best_observed if best_observed is not None else 3.0
-    for b in blends + (explore or []):
+    tasted = tasted or []
+    pool = blends + (explore or [])
+    max_sd = max((b["liking_std"] for b in pool), default=1.0) or 1.0
+    for b in pool:
         b["expected_improvement"] = round(_expected_improvement(b["liking_mean"], b["liking_std"], best), 3)
+        b["novelty"] = round(novelty(b["shares"], tasted), 2)
+        b["information_score"] = round(b["liking_std"] / max_sd + b["novelty"], 3)
 
     chosen: list[dict] = []
 
     def take(candidates, role, why):
-        for c in candidates:
-            if all(distance(c["shares"], x["shares"]) >= MIN_GAP for x in chosen):
-                chosen.append({**c, "role": role, "why": why})
-                return
+        # optimiser blends first; the wider feasible pool only if none is different enough
+        for group in (candidates, sorted(explore or [], key=candidates_key[role])):
+            for c in group:
+                if all(distance(c["shares"], x["shares"]) >= MIN_GAP for x in chosen):
+                    chosen.append({**c, "role": role, "why": why(c)})
+                    return
 
+    candidates_key = {
+        "Best bet": lambda b: (-b["liking_mean"], -b["quality_protein_g_per_kes"]),
+        "Safe choice": lambda b: (-(b["liking_mean"] - b["liking_std"]), -b["quality_protein_g_per_kes"]),
+        "Learning blend": lambda b: -b["information_score"],
+    }
     take(
-        sorted(blends, key=lambda b: (-b["liking_mean"], -b["quality_protein_g_per_kes"])),
+        sorted(blends, key=candidates_key["Best bet"]),
         "Best bet",
-        "Highest predicted liking among blends that meet every nutrition and cost target.",
+        lambda c: "Highest predicted liking among blends that meet every nutrition and cost target.",
     )
     take(
-        sorted(blends, key=lambda b: -(b["liking_mean"] - b["liking_std"])),
+        sorted(blends, key=candidates_key["Safe choice"]),
         "Safe choice",
-        "Highest worst-case liking (prediction minus uncertainty), so it is least likely to be rejected.",
+        lambda c: "Highest worst-case liking (prediction minus uncertainty), so it is least likely to be rejected.",
     )
     take(
-        sorted(blends + (explore or []), key=lambda b: (-b["liking_std"], -b["expected_improvement"])),
+        sorted(pool, key=lambda b: -b["information_score"]),
         "Learning blend",
-        "Meets every target, but the model is least sure how it tastes, so its ratings teach the model the most.",
+        lambda c: (
+            f"Meets every target, but it differs from anything tasted so far by {int(c['novelty'] * 100)}% of its recipe "
+            f"and the model is unsure (±{c['liking_std']}), so its ratings teach the model the most."
+        ),
     )
     return chosen

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mseto Lab: tender sheet</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="noprint"><button onclick="window.print()" style="max-width:260px">Print / save as PDF</button></div>
+<div class="doc" id="doc">Loading… (open this page from the Mseto Lab dashboard)</div>
+<script>
+const esc = (x) => String(x ?? "–").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (n) => Number(n).toLocaleString("en-KE");
+const req = JSON.parse(sessionStorage.getItem("mseto-tender") || "null");
+const post = (u, b) => fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then((r) => r.json());
+if (req) Promise.all([post("/api/spec", req), post("/api/impact", req), fetch("/api/ratings").then((r) => r.json())]).then(([spec, imp, rat]) => {
+  const n = spec.nutrition_label_per_portion, c = imp.impact.per_child, p = imp.impact.programme_year, v = imp.impact.vs_baseline, m = spec.minerals;
+  const measured = rat.ratings.filter((r) => r.source === "measured" && r.blend_id === spec.blend_id);
+  const avg = measured.length ? (measured.reduce((a, r) => a + r.liking, 0) / measured.length).toFixed(2) : null;
+  const today = new Date().toISOString().slice(0, 10);
+  document.getElementById("doc").innerHTML = `
+  <h1>Product specification: ${esc(spec.name)}</h1>
+  <div class="muted">${esc(spec.format)} · blend ${esc(spec.blend_id)} · prepared ${today} with Mseto Lab</div>
+  <h2>1. Formulation (per 100 kg batch)</h2>
+  <table><thead><tr><th>Ingredient</th><th>%</th><th>kg / 100 kg</th><th>g / portion</th><th>KenFCT code</th><th>Price used (KES/kg)</th><th>Price source</th></tr></thead><tbody>
+  ${spec.recipe.map((r) => `<tr><td>${esc(r.ingredient)}</td><td>${r.share_pct}</td><td>${r.kg_per_100kg_batch}</td><td>${r.grams_per_portion}</td><td>${esc(r.kenfct_code)}</td><td>${r.price_kes_per_kg}</td><td>${esc(r.price_label)}</td></tr>`).join("")}</tbody></table>
+  <div class="two">
+    <div><h2>2. Nutrition per ${n.portion_g_dry} g dry portion</h2><div class="label-box">
+      <div><span>Energy</span><b>${n.energy_kcal} kcal</b></div><div><span>Protein</span><b>${n.protein_g} g</b></div>
+      <div><span>Quality protein (PDCAAS ${n.pdcaas})</span><b>${n.quality_protein_g} g</b></div>
+      <div><span>Limiting amino acid</span><b>${esc(n.limiting_amino_acid)}</b></div>
+      <div><span>Fat · Fibre</span><b>${n.fat_g} g · ${n.fibre_g} g</b></div><div><span>Iron · Zinc</span><b>${n.iron_mg} mg · ${n.zinc_mg} mg</b></div>
+      <div><span>Vitamin A</span><b>${n.vitamin_a_rae_ug} µg RAE</b></div><div><span>Phytate</span><b>${n.phytate_mg} mg</b></div>
+      <div><span>Phytate:iron · phytate:zinc</span><b>${esc(m.phytate_iron_ratio)} (${esc(m.iron_flag)}) · ${esc(m.phytate_zinc_ratio)} (${esc(m.zinc_flag)})</b></div>
+      <div><span>Allergens</span><b>${spec.allergens.length ? esc(spec.allergens.join(", ")) : "none"}</b></div></div></div>
+    <div><h2>3. Cost and value</h2><div class="label-box">
+      <div><span>Ingredients · processing · fuel</span><b>${spec.cost.ingredients_kes_per_portion} · ${spec.cost.processing_kes_per_portion} · ${spec.cost.fuel_kes_per_portion}</b></div>
+      <div><span>All-in cost per portion</span><b>KES ${spec.cost.kes_per_portion}</b></div>
+      <div><span>Per child per term (${imp.impact.programme.days_per_term} days)</span><b>KES ${fmt(c.cost_kes_per_term)}</b></div>
+      <div><span>Daily protein need met (age ${esc(imp.impact.programme.age_band)})</span><b>${c.protein_pct_of_daily_need}% (quality ${c.quality_protein_pct_of_daily_need}%)</b></div>
+      <div><span>vs githeri: quality protein</span><b>${v.extra_quality_protein_g_per_child_day >= 0 ? "+" : ""}${v.extra_quality_protein_g_per_child_day} g per child per day</b></div>
+      <div><span>vs githeri: cost</span><b>${v.extra_cost_kes_per_child_day >= 0 ? "+" : ""}KES ${v.extra_cost_kes_per_child_day} per child per day</b></div>
+      <div><span>KES per g quality protein</span><b>${v.cost_per_quality_protein_g} (githeri ${v.baseline_cost_per_quality_protein_g})</b></div>
+      <div><span>${fmt(imp.impact.programme.learners)} learners / year</span><b>KES ${fmt(p.cost_kes)} · ${fmt(p.quality_protein_kg)} kg quality protein</b></div></div></div>
+  </div>
+  <h2>4. Preparation</h2><p>${spec.cooking.soak_h ? `Soak ${spec.cooking.soak_h} h, then cook` : "Cook"} about ${Math.round(spec.cooking.cook_min)} minutes. ${esc(spec.format)}.</p>
+  <h2>5. Acceptance evidence</h2><p>${avg ? `${measured.length} measured ratings from Taste Partner panels, mean liking ${avg} / 5.` : "No measured tasting yet for this exact blend."} Model prediction (${spec.taste.audience === 'adult' ? 'adults' : 'children'}): ${spec.taste.liking_mean} ± ${spec.taste.liking_std} on a 1–5 scale.</p>
+  <h2>6. Notes and limits</h2><p>${esc(spec.explanation)}</p><ul>${spec.limits.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+  <h2>7. Data sources</h2><p class="muted">Kenya Food Composition Tables 2018 (FAO and Government of Kenya); FAO/WHO 1991 amino-acid scoring pattern; IOM DRI 2005 protein needs; IFPRI Food Security Portal Kenya market reports (Feb–Mar 2026); Poore & Nemecek 2018 via Our World in Data; Gibson et al. 2010 phytate thresholds. Full list on the Sources tab.</p>`;
+});
+</script>
+</body>
+</html>

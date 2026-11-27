@@ -1,33 +1,49 @@
-timestamp,blend_id,shares_json,panel,taste,texture,again,source
-2026-11-27T15:57:01+00:00,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo,4,3,4,synthetic
-2026-11-27T15:57:01+00:00,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo,5,2,3,synthetic
-2026-11-27T15:57:01+00:00,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo,4,4,4,synthetic
-2026-11-27T15:57:01+00:00,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo,3,4,4,synthetic
-2026-11-27T15:57:01+00:00,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo,4,5,4,synthetic
-2026-11-27T15:57:01+00:00,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo,3,4,3,synthetic
-2026-11-27T15:57:01+00:00,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo,4,4,4,synthetic
-2026-11-27T15:57:01+00:00,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo,3,5,4,synthetic
-2026-11-27T15:57:01+00:00,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo,3,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo,3,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo,4,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo,2,3,4,synthetic
-2026-11-27T15:57:01+00:00,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo,3,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo,4,4,4,synthetic
-2026-11-27T15:57:01+00:00,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo,3,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo,3,4,3,synthetic
-2026-11-27T15:57:01+00:00,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo,4,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo,4,2,3,synthetic
-2026-11-27T15:57:01+00:00,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo,3,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo,4,3,4,synthetic
-2026-11-27T15:57:01+00:00,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo,3,3,4,synthetic
-2026-11-27T15:57:01+00:00,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo,4,4,4,synthetic
-2026-11-27T15:57:01+00:00,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo,3,3,4,synthetic
-2026-11-27T15:57:01+00:00,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo,4,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo,3,4,3,synthetic
-2026-11-27T15:57:01+00:00,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo,4,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo,4,3,4,synthetic
-2026-11-27T15:57:01+00:00,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo,3,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo,2,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo,3,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo,3,3,3,synthetic
-2026-11-27T15:57:01+00:00,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo,3,2,2,synthetic
+timestamp,round_id,session_id,sample_code,blend_id,shares_json,panel,age_group,consent,taste,texture,again,source
+2026-11-26T09:00:00+00:00,r1-synthetic,,,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo-adult,adult,yes,4,3,4,synthetic
+2026-11-26T09:01:00+00:00,r1-synthetic,,,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo-adult,adult,yes,4,3,3,synthetic
+2026-11-26T09:02:00+00:00,r1-synthetic,,,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo-adult,adult,yes,4,4,4,synthetic
+2026-11-26T09:03:00+00:00,r1-synthetic,,,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo-child,child,yes,3,4,4,synthetic
+2026-11-26T09:04:00+00:00,r1-synthetic,,,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo-child,child,yes,4,4,4,synthetic
+2026-11-26T09:05:00+00:00,r1-synthetic,,,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo-child,child,yes,3,4,3,synthetic
+2026-11-26T09:06:00+00:00,r1-synthetic,,,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo-adult,adult,yes,4,4,4,synthetic
+2026-11-26T09:07:00+00:00,r1-synthetic,,,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo-adult,adult,yes,3,4,4,synthetic
+2026-11-26T09:08:00+00:00,r1-synthetic,,,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo-adult,adult,yes,3,3,4,synthetic
+2026-11-26T09:09:00+00:00,r1-synthetic,,,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo-child,child,yes,4,4,4,synthetic
+2026-11-26T09:10:00+00:00,r1-synthetic,,,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo-child,child,yes,5,4,4,synthetic
+2026-11-26T09:11:00+00:00,r1-synthetic,,,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo-child,child,yes,3,4,5,synthetic
+2026-11-26T09:12:00+00:00,r1-synthetic,,,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo-adult,adult,yes,3,3,3,synthetic
+2026-11-26T09:13:00+00:00,r1-synthetic,,,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo-adult,adult,yes,4,4,3,synthetic
+2026-11-26T09:14:00+00:00,r1-synthetic,,,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo-adult,adult,yes,3,3,3,synthetic
+2026-11-26T09:15:00+00:00,r1-synthetic,,,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo-child,child,yes,3,3,3,synthetic
+2026-11-26T09:16:00+00:00,r1-synthetic,,,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo-child,child,yes,3,3,3,synthetic
+2026-11-26T09:17:00+00:00,r1-synthetic,,,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo-child,child,yes,3,2,3,synthetic
+2026-11-26T09:18:00+00:00,r1-synthetic,,,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo-adult,adult,yes,3,3,3,synthetic
+2026-11-26T09:19:00+00:00,r1-synthetic,,,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo-adult,adult,yes,4,3,4,synthetic
+2026-11-26T09:20:00+00:00,r1-synthetic,,,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo-adult,adult,yes,2,3,3,synthetic
+2026-11-26T09:21:00+00:00,r1-synthetic,,,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo-child,child,yes,3,4,4,synthetic
+2026-11-26T09:22:00+00:00,r1-synthetic,,,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo-child,child,yes,3,3,4,synthetic
+2026-11-26T09:23:00+00:00,r1-synthetic,,,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo-child,child,yes,3,2,2,synthetic
+2026-11-27T09:24:00+00:00,r2-synthetic,,,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo-adult,adult,yes,3,4,3,synthetic
+2026-11-27T09:25:00+00:00,r2-synthetic,,,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo-adult,adult,yes,4,3,3,synthetic
+2026-11-27T09:26:00+00:00,r2-synthetic,,,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo-adult,adult,yes,4,3,4,synthetic
+2026-11-27T09:27:00+00:00,r2-synthetic,,,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo-child,child,yes,3,3,3,synthetic
+2026-11-27T09:28:00+00:00,r2-synthetic,,,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo-child,child,yes,3,4,3,synthetic
+2026-11-27T09:29:00+00:00,r2-synthetic,,,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo-child,child,yes,3,4,4,synthetic
+2026-11-27T09:30:00+00:00,r2-synthetic,,,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo-adult,adult,yes,4,4,3,synthetic
+2026-11-27T09:31:00+00:00,r2-synthetic,,,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo-adult,adult,yes,4,3,3,synthetic
+2026-11-27T09:32:00+00:00,r2-synthetic,,,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo-adult,adult,yes,3,3,4,synthetic
+2026-11-27T09:33:00+00:00,r2-synthetic,,,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo-child,child,yes,3,3,4,synthetic
+2026-11-27T09:34:00+00:00,r2-synthetic,,,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo-child,child,yes,3,4,3,synthetic
+2026-11-27T09:35:00+00:00,r2-synthetic,,,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo-child,child,yes,4,3,3,synthetic
+2026-11-27T09:36:00+00:00,r2-synthetic,,,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo-adult,adult,yes,4,2,4,synthetic
+2026-11-27T09:37:00+00:00,r2-synthetic,,,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo-adult,adult,yes,4,3,3,synthetic
+2026-11-27T09:38:00+00:00,r2-synthetic,,,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo-adult,adult,yes,3,3,4,synthetic
+2026-11-27T09:39:00+00:00,r2-synthetic,,,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo-child,child,yes,3,4,3,synthetic
+2026-11-27T09:40:00+00:00,r2-synthetic,,,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo-child,child,yes,3,3,3,synthetic
+2026-11-27T09:41:00+00:00,r2-synthetic,,,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo-child,child,yes,4,4,3,synthetic
+2026-11-27T09:42:00+00:00,r2-synthetic,,,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo-adult,adult,yes,4,2,3,synthetic
+2026-11-27T09:43:00+00:00,r2-synthetic,,,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo-adult,adult,yes,3,3,2,synthetic
+2026-11-27T09:44:00+00:00,r2-synthetic,,,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo-adult,adult,yes,4,3,2,synthetic
+2026-11-27T09:45:00+00:00,r2-synthetic,,,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo-child,child,yes,2,3,3,synthetic
+2026-11-27T09:46:00+00:00,r2-synthetic,,,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo-child,child,yes,4,5,3,synthetic
+2026-11-27T09:47:00+00:00,r2-synthetic,,,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo-child,child,yes,2,2,3,synthetic
