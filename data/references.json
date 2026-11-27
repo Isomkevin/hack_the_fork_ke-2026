@@ -1,0 +1,81 @@
+{
+  "protein_rda_g_per_day": {
+    "label": "SOURCED-IOM-DRI-2005",
+    "source": "iom_dri",
+    "values": {"1-3": 13, "4-8": 19, "9-13": 34, "adult": 46}
+  },
+  "phytate_thresholds": {
+    "label": "SOURCED-Gibson-2010 / FAO-WHO",
+    "source": "phytate_thresholds",
+    "phytate_iron_max": 1.0,
+    "phytate_zinc_max": 15.0,
+    "molar_mass": {"phytate": 660.04, "iron": 55.85, "zinc": 65.38}
+  },
+  "ghg_kgco2e_per_100g_protein": {
+    "label": "SOURCED-Poore-Nemecek-2018 via Our World in Data",
+    "source": "owid_ghg",
+    "ingredient_category": {
+      "beans": "Other Pulses", "cowpea": "Other Pulses", "pigeonpea": "Other Pulses",
+      "soybean": "Other Pulses", "groundnut": "Groundnuts",
+      "maize": "Grains", "sorghum": "Grains", "millet": "Grains", "amaranth": "Grains"
+    },
+    "soy_note": "Soybean is not in the dataset as a dry pulse; mapped to Other Pulses (approximation, stated).",
+    "values": {
+      "Other Pulses": 0.8360579, "Groundnuts": 1.2337662, "Grains": 2.7,
+      "Beef (beef herd)": 49.889668, "Beef (dairy herd)": 16.8693, "Poultry Meat": 5.698614,
+      "Pig Meat": 7.608158, "Eggs": 4.208724, "Milk": 9.5, "Fish (farmed)": 5.9767594
+    }
+  },
+  "formats": {
+    "label": "ASSUMED-typical-practice (editable in the app)",
+    "flour": {"name": "Milled blend (flour for porridge/ugali)", "name_sw": "Unga mseto (uji/ugali)", "processing_kes_per_kg": 25, "cook_min": 20, "soak_h": 0},
+    "whole": {"name": "Ready-to-cook whole blend (githeri-style stew)", "name_sw": "Mseto wa nafaka nzima (kama githeri)", "processing_kes_per_kg": 10}
+  },
+  "fuel": {
+    "label": "ASSUMED (editable): institutional cooking fuel cost",
+    "kes_per_hour_per_100_portions": 150
+  },
+  "sources": {
+    "kenfct": {
+      "title": "FAO & Government of Kenya (2018). Kenya Food Composition Tables. Tables 1 (composition), 2c (phytate), 3a/3b (amino acids).",
+      "url": "https://www.fao.org/food-composition/tables-and-databases/detail/kenya-food-composition-tables/en",
+      "mirror": "https://s3-eu-west-1.amazonaws.com/s3.sourceafrica.net/documents/118973/FAO-Kenya-Food-Composition-Tables-2018.pdf",
+      "used_for": "Energy, protein, fat, fibre, iron, zinc, vitamin A, phytate (all 9 ingredients except phytate for millet and amaranth); amino acids for beans, groundnut, sorghum and maize"
+    },
+    "fao_who_pattern": {
+      "title": "FAO/WHO (1991). Protein Quality Evaluation: Report of the Joint FAO/WHO Expert Consultation. Scoring pattern for children 2-5 years.",
+      "url": "",
+      "used_for": "PDCAAS reference amino-acid pattern"
+    },
+    "ifpri_feb2026": {
+      "title": "IFPRI Food Security Portal, Kenya Monthly Market Report, February 2026",
+      "url": "https://www.foodsecurityportal.org/sites/default/files/2026-07/Monthly%20Report_Kenya_February_2026_final.pdf",
+      "used_for": "Dry beans, Nairobi retail KES 120-180/kg (midpoint 150 used)"
+    },
+    "ifpri_mar2026": {
+      "title": "IFPRI Food Security Portal, Kenya Monthly Market Report, March 2026",
+      "url": "https://www.foodsecurityportal.org/sites/default/files/2026-07/Monthly%20Report_Kenya_March_2026_final.pdf",
+      "used_for": "Dry white maize, national average retail KES 64/kg"
+    },
+    "iom_dri": {
+      "title": "Institute of Medicine (2005). Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein and Amino Acids. Table 1, RDA for total protein.",
+      "url": "https://nap.edu/read/11537/chapter/14",
+      "used_for": "Daily protein need: 13 g (1-3 y), 19 g (4-8 y), 34 g (9-13 y), 46 g (adult women, conservative)"
+    },
+    "phytate_thresholds": {
+      "title": "Gibson RS et al. (2010). Food Nutr Bull 31(2 Suppl):S134-46: desirable phytate:iron < 1 and phytate:zinc < 18; FAO/WHO diet categories: phytate:zinc > 15 = low zinc bioavailability.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20715598/",
+      "used_for": "Mineral absorption flags (we use the stricter zinc threshold of 15)"
+    },
+    "owid_ghg": {
+      "title": "Poore & Nemecek (2018), Science 360:987-992, processed by Our World in Data: GHG emissions per 100 g protein",
+      "url": "https://ourworldindata.org/grapher/ghg-per-protein-poore",
+      "used_for": "Climate comparison of the blend's protein against animal protein"
+    },
+    "assumed": {
+      "title": "Team assumptions (stated, editable in the app)",
+      "url": "",
+      "used_for": "Prices of cowpea, pigeon pea, groundnut, soybean, sorghum, millet, amaranth; protein digestibility; soak and cook times; processing and fuel costs; amino acids for cowpea, pigeon pea, soybean, millet, amaranth"
+    }
+  }
+}

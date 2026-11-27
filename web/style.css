@@ -93,3 +93,48 @@ footer { text-align: center; color: var(--quiet); font-size: 12px; padding: 20px
 .faces small { display: block; font-size: 10px; color: var(--quiet); font-weight: 400; }
 select, input[type=text] { width: 100%; padding: 10px; font-size: 15px; border: 1px solid var(--line); border-radius: 8px; }
 .done { text-align: center; font-size: 18px; padding: 24px 0; }
+
+/* v2 additions */
+.tabs { display: flex; gap: 4px; padding: 0 24px; background: var(--card); border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs button { width: auto; margin: 0; background: none; color: var(--quiet); border-radius: 0; border-bottom: 3px solid transparent; padding: 12px 14px; font-weight: 600; }
+.tabs button.on { color: var(--accent); border-bottom-color: var(--accent); }
+.grid3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 900px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+.btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.btnrow button { width: auto; flex: 1; }
+a.btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; border-radius: 8px; padding: 10px 14px; font-weight: 600; font-size: 14px; margin: 6px 0; }
+.code { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: 18px; letter-spacing: .05em; }
+details { margin-top: 12px; font-size: 13px; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.ing-table { font-size: 12px; }
+.ing-table td, .ing-table th { padding: 4px 3px; }
+.ing-table input[type=number] { width: 54px; padding: 3px; font-size: 12px; border: 1px solid var(--line); border-radius: 4px; }
+.ing-table input.sourced { border-color: var(--accent); }
+input[type=number] { width: 100%; padding: 8px; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; }
+.src { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.src a { color: var(--accent); }
+.lang { display: flex; gap: 6px; margin-left: auto; }
+.lang button { width: auto; margin: 0; padding: 6px 10px; font-size: 13px; background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+.lang button.on { background: var(--accent); color: #fff; }
+.order { display: flex; gap: 8px; margin: 8px 0; }
+.order span { flex: 1; text-align: center; border: 2px solid var(--line); border-radius: 8px; padding: 8px 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 20px; font-weight: 700; }
+.order span.now { border-color: var(--accent); background: var(--accent-soft); }
+.order span.done { opacity: .4; text-decoration: line-through; }
+.banner { padding: 8px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 10px; }
+.banner.offline { background: var(--warn-soft); color: var(--warn); }
+.banner.ok { background: var(--accent-soft); color: var(--accent); }
+
+/* print pages (cooking card, tender sheet) */
+.doc { max-width: 900px; margin: 0 auto; padding: 24px; background: #fff; }
+.doc h1 { font-size: 22px; margin: 0 0 4px; }
+.doc h2 { font-size: 16px; margin: 18px 0 8px; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+.doc table { margin-bottom: 8px; }
+.doc .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.doc ol { margin: 4px 0 8px 18px; padding: 0; font-size: 14px; }
+.noprint { margin: 12px auto; max-width: 900px; padding: 0 24px; }
+@media print {
+  .noprint, header, nav, footer { display: none !important; }
+  body { background: #fff; }
+  .doc { padding: 0; max-width: none; }
+  .pagebreak { page-break-before: always; }
+}

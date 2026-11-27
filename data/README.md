@@ -1,7 +1,8 @@
-# Data — read before you pitch
+# Data: read before you pitch
 
-Every number in Mseto Lab carries one of four labels: **measured**, **sourced**, **assumed** or **synthetic**. The jury grid rewards this.
+Every number in Mseto Lab carries one of four labels: **measured**, **sourced**, **assumed** or **synthetic**. The app's Sources tab shows them all.
 
+<<<<<<< HEAD
 | Label | Meaning |
 | --- | --- |
 | **measured** | Collected by the team or a partner: real Taste Partner ratings, lab results, market price checks |
@@ -18,19 +19,28 @@ The files in this folder:
 | `ratings.csv` | Taste ratings log | `synthetic` rows from the demo script, `measured` rows from real tastings |
 
 ## `ingredients.csv`
+=======
+## `ingredients.csv` (per 100 g dry ingredient)
+>>>>>>> v2-claude
 
-Values per 100 g of the dry ingredient as purchased.
+| Columns | Source | Label |
+| --- | --- | --- |
+| `kenfct_code`, `energy_kcal`, `protein_g`, `fat_g`, `fibre_g`, `iron_mg`, `zinc_mg`, `vita_rae_ug` | Kenya Food Composition Tables 2018, Table 1 | `SOURCED-KenFCT2018-<code>` |
+| `phytate_mg` | KenFCT 2018 Table 2c. Not available for finger millet or amaranth (left blank, so totals are lower bounds). | `SOURCED-KenFCT2018-Table2c-<code>` / `MISSING` |
+| `his` … `val` (mg per g protein) | KenFCT 2018 Table 3b (mg per g N ÷ 6.25) for beans, groundnut, sorghum and maize. Maize Met+Cys and Trp are printed as trace, so literature values are used. Others are literature values. | `SOURCED-KenFCT2018-Table3b` / `REFERENCE-literature` |
+| `digestibility` | Typical literature values for true protein digestibility | `ASSUMED-literature` |
+| `price_kes_per_kg`, `price_date` | Beans and maize: IFPRI Food Security Portal Kenya monthly reports (Feb/Mar 2026). Others: assumed. | `SOURCED-…` / `ASSUMED-spot-check` |
+| `soak_h`, `cook_min_whole` | Typical institutional practice | `ASSUMED-typical-practice` |
+| `max_share`, `allergen` | Team design choices (groundnut and soy flagged) | — |
 
-| Columns | Meaning | Current label | Action before pitching |
-| --- | --- | --- | --- |
-| `protein_g`, `energy_kcal`, `iron_mg`, `zinc_mg` | Composition | `ASSUMED-verify-KenFCT2018`: typical published values, **not yet checked** against the Kenya Food Composition Tables 2018 | Replace with the KenFCT 2018 values, then set `composition_label` to `SOURCED-KenFCT2018` |
-| `his` … `val` | Amino acids, mg per g of protein | `REFERENCE-verify-FAO-INFOODS`: typical literature values | Check against the FAO/INFOODS amino-acid data (or KenFCT if it includes amino acids) |
-| `digestibility` | True protein digestibility (0–1) | Typical literature values | Cite the source you use |
-| `price_kes_per_kg` | Retail price in Nairobi | `ASSUMED-replace-with-market-data` | Replace with national market price data or a supermarket spot check, and note the date |
-| `max_share` | Maximum share of an ingredient in a blend | Team design choice | Keep it, and justify it with taste and texture reasoning |
-| `allergen` | Allergen flag | — | Groundnut and soy are flagged |
+Prices entered in the app override these and are labelled `USER-ENTERED`.
 
-The app shows these labels in the UI. Never present an `ASSUMED` value as sourced.
+## `references.json`
+- Protein needs (IOM DRI 2005)
+- Phytate thresholds (Gibson et al. 2010; FAO/WHO)
+- Greenhouse-gas emissions per 100 g protein (Poore & Nemecek 2018 via Our World in Data; soy is mapped to "Other Pulses", stated)
+- Product formats, processing and fuel cost defaults (assumed)
+- The full source list with URLs
 
 ### Column dictionary
 
@@ -76,8 +86,7 @@ All values in this table are currently **assumed**. Check `ingredients.csv` for 
 5. Run `pytest -q`, since a few tests depend on the values (for example, maize being lysine-limited).
 
 ## `reference_pattern.json`
-
-The amino-acid scoring pattern (mg per g protein) for **children aged 2–5**, from FAO/WHO (1991), the standard used to calculate PDCAAS. Cite it as the source.
+FAO/WHO (1991) amino-acid scoring pattern for children aged 2–5, used for PDCAAS.
 
 | Amino acid | Key | mg per g protein |
 | --- | --- | --- |
@@ -92,7 +101,11 @@ The amino-acid scoring pattern (mg per g protein) for **children aged 2–5**, f
 | Valine | `val` | 35 |
 
 ## `ratings.csv`
+The taste-rating log. Columns: `round_id`, `session_id`, `sample_code`, `panel`, `age_group` (child/adult), `consent`, the three 1–5 answers, and `source`.
+- `synthetic` rows come from `scripts/make_synthetic_ratings.py` (2 rounds, adults and children). **Always present them as synthetic.** Delete them before collecting real data if you want a clean log.
+- `measured` rows come from the `/rate` form. Child ratings are refused unless consent is confirmed.
 
+<<<<<<< HEAD
 The taste-rating log. Every row has a `source` column:
 - `synthetic`: generated for the demo, **always labelled as synthetic on stage**.
 - `measured`: real ratings collected from a Taste Partner. Record the panel (who tasted) and the date.
@@ -131,3 +144,7 @@ To start fresh with only real data, delete the synthetic rows. The taste model t
 - [ ] Synthetic ratings removed, or clearly presented as synthetic
 - [ ] Real Taste Partner ratings recorded with panel names
 - [ ] Live ratings exported from the hosted demo before any redeploy
+=======
+## `sessions.json` (created at runtime, not committed)
+Blind tasting sessions: codes, recipes and serving orders.
+>>>>>>> v2-claude

@@ -9,34 +9,46 @@
 <body class="rate">
 <header>
   <h1>Mseto Lab</h1>
-  <span class="tag">Taste Partner rating</span>
+  <span class="tag" data-t="title">Taste Partner rating</span>
+  <div class="lang"><button data-lang="en" class="on">English</button><button data-lang="sw">Kiswahili</button></div>
 </header>
 <main>
-  <div class="card" id="form">
-    <label for="blend">Which blend did you taste?</label>
-    <select id="blend"></select>
-    <p class="muted" id="recipe"></p>
-    <div id="allergy" hidden>
-      <div class="check"><input type="checkbox" id="allergy-ok" /> <span id="allergy-text"></span></div>
-    </div>
+  <div id="net" class="banner" hidden></div>
 
-    <label for="panel">Panel (who is tasting)</label>
-    <input type="text" id="panel" placeholder="e.g. UoN cafeteria students, 27 Nov" />
-
-    <div class="q">1. How does it taste?</div>
-    <div class="faces" data-q="taste"></div>
-    <div class="q">2. How is the texture?</div>
-    <div class="faces" data-q="texture"></div>
-    <div class="q">3. Would you eat it again?</div>
-    <div class="faces" data-q="again"></div>
-
-    <button id="submit">Save rating</button>
-    <p class="muted">Ratings are saved as <b>measured</b> data with your panel name. One rating per taster, per blend.</p>
+  <div class="card" id="step-session">
+    <label for="sid" data-t="enterCode">Session code (from the organiser)</label>
+    <input type="text" id="sid" placeholder="e.g. S1127XJT" autocapitalize="characters" />
+    <button id="load" data-t="start">Start</button>
   </div>
-  <div class="card" id="thanks" hidden>
-    <div class="done">Asante! Rating saved. 🎉</div>
-    <p class="muted" id="model-after"></p>
-    <button id="again-btn">Rate another taster</button>
+
+  <div class="card" id="step-taster" hidden>
+    <p class="muted" id="panel-info"></p>
+    <label for="taster" data-t="tasterNo">Taster number</label>
+    <input type="number" id="taster" min="1" value="1" />
+    <label data-t="ageGroup">Taster is</label>
+    <select id="age"><option value="adult" data-t="adult">An adult</option><option value="child" data-t="child">A child</option></select>
+    <div class="check"><input type="checkbox" id="allergy-ok" /> <span id="allergy-text"></span></div>
+    <div class="check" id="consent-row" hidden><input type="checkbox" id="consent-ok" /> <span data-t="consent">Written consent from the school and parents is in place for this child.</span></div>
+    <button id="begin" data-t="begin">Begin tasting</button>
+  </div>
+
+  <div class="card" id="step-rate" hidden>
+    <div data-t="order">Serving order for this taster:</div>
+    <div class="order" id="order"></div>
+    <div class="q"><span data-t="sample">Sample</span> <span class="code" id="cur-code"></span></div>
+    <div class="q" data-t="q1">1. How does it taste?</div>
+    <div class="faces" data-q="taste"></div>
+    <div class="q" data-t="q2">2. How is the texture?</div>
+    <div class="faces" data-q="texture"></div>
+    <div class="q" data-t="q3">3. Would you eat it again?</div>
+    <div class="faces" data-q="again"></div>
+    <button id="save" data-t="save">Save and go to next sample</button>
+  </div>
+
+  <div class="card" id="step-done" hidden>
+    <div class="done" data-t="thanks">Asante! All samples rated. 🎉</div>
+    <p class="muted" id="sync-info"></p>
+    <button id="next-taster" data-t="nextTaster">Next taster</button>
   </div>
 </main>
 <script src="/static/rate.js"></script>
