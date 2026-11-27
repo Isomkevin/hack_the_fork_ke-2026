@@ -77,8 +77,9 @@ There is no authentication, session or user store.
 ## Concurrency and scaling
 
 - The API runs one process. `ratings.append()` uses an in-process `threading.Lock`, so it is safe for one worker but **not** for several worker processes writing the same CSV. Do not start uvicorn with multiple workers without moving ratings to a database.
-- `/api/optimise` is synchronous and CPU-bound: it trains a Gaussian process and runs NSGA-II (population 80 × 120 generations). It is slower on small or shared CPUs such as Render's free plan.
+- `/api/optimise` is synchronous and CPU-bound: it trains a Gaussian process and runs NSGA-II (population 80 × 120 generations, with the taste model scoring every candidate). On Render's free plan it took **about 70 seconds per call** (measured 27 Nov 2026), for feasible and infeasible requests alike. It blocks the single worker while it runs, so other requests on the same instance wait.
 - The rating form calls `/api/optimise` when it is opened without a blend in the link, to offer the current next-trial suggestions. Links from the dashboard carry the blend, so they skip that call.
+- Ways to speed it up: a larger host or plan, a smaller search (`pop_size`, `generations` in `optimise()`), or caching results per set of targets and ratings. None of these is implemented.
 
 ## Front end
 

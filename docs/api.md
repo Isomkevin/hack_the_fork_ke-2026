@@ -144,7 +144,7 @@ curl -s -X POST https://mseto-lab.onrender.com/api/optimise \
 {
   "feasible": false,
   "blends": [],
-  "message": "No blend meets all targets. Relax a target and try again. With these ingredients, protein, cost and legume limits, the highest PDCAAS reachable is about 0.78.",
+  "message": "No blend meets all targets. Relax a target and try again. With these ingredients, protein, cost and legume limits, the highest PDCAAS reachable is about 0.88.",
   "next_trials": [],
   "baseline": { "...": "..." },
   "taste_model": { "...": "..." },
@@ -152,7 +152,7 @@ curl -s -X POST https://mseto-lab.onrender.com/api/optimise \
 }
 ```
 
-The call is synchronous and CPU-bound. Allow several seconds, longer on a small host.
+The call is synchronous and CPU-bound. On the free Render plan it took **about 70 seconds**, whether the answer was feasible or not (measured 27 Nov 2026), so set a client timeout of at least 120 seconds. It is much faster on a laptop or a larger host. Each call trains the taste model and runs the whole NSGA-II search.
 
 ## `POST /api/evaluate`
 

@@ -55,7 +55,7 @@ Then open `/` (dashboard) and `/rate` (rating form).
 ### Limits of the free plan
 
 - **Sleeps when idle.** After about 15 minutes with no traffic the service spins down. The next request wakes it, which takes about a minute. Open the URL a few minutes before a demo.
-- **Slow optimiser.** `/api/optimise` is CPU-bound, and the free plan has little CPU. Expect it to be slower than on a laptop.
+- **Slow optimiser.** `/api/optimise` is CPU-bound, and the free plan has little CPU. It took **about 70 seconds per call** when measured on 27 Nov 2026, and it blocks the single worker meanwhile. Plan demos around it: run a design before the audience arrives and show the results, or use a larger plan. Opening `/rate` without a blend in the link triggers the same call.
 - **Ephemeral filesystem.** Files written at runtime are lost on every deploy, restart and spin-down.
 
 ### Ratings do not persist on Render
@@ -167,7 +167,7 @@ See [api.md](api.md#environment-variables).
 | Render deploy fails during build | Open the deploy log in the dashboard. Check that `requirements.txt` installs on Render's Python version. |
 | `502` or "no open port detected" (Render) | The app is not listening on `0.0.0.0:$PORT`. Confirm the start command. |
 | Ratings disappeared | The Render instance restarted or redeployed. See [Ratings do not persist on Render](#ratings-do-not-persist-on-render). |
-| `/api/optimise` times out | The host is too slow or busy. Retry, use a larger plan, or reduce the search size in `mseto/optimise.py`. |
+| `/api/optimise` is slow or times out | It takes about 70 seconds on the Render free plan. Allow at least 120 seconds, avoid sending several at once, use a larger plan, or reduce `pop_size` and `generations` in `mseto/optimise.py`. |
 | "No blend meets all targets" | The targets are too strict for the ingredient data. The message reports the highest PDCAAS reachable. Relax a target. |
 | Spec sheet says "Template (deterministic)" although Bedrock is set | The Bedrock call failed (credentials, region, model access) and the app fell back silently. Test the same call with the AWS CLI. |
 | Edited a CSV in `data/` but nothing changed | Data is cached in memory. Restart the server. |

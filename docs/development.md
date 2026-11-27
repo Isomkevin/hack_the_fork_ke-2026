@@ -4,7 +4,7 @@ How to run, test and extend Mseto Lab.
 
 ## Prerequisites
 
-- Python 3.10 or newer is recommended. Development used Python 3.12.
+- Python 3.10 or newer is recommended. The hosted demo runs on Render's default Python for new services.
 - `pip` and `venv`.
 - Git.
 

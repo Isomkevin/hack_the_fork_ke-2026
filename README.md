@@ -28,7 +28,34 @@ uvicorn mseto.api:app --reload --port 8000
 - Taste Partner rating form (works on a phone): http://localhost:8000/rate
 - Tests: `pytest -q`
 
+- Interactive API docs (Swagger UI): http://localhost:8000/docs
+
 To let phones on the same Wi-Fi reach the rating form: `uvicorn mseto.api:app --host 0.0.0.0 --port 8000`, then open `http://<laptop-ip>:8000/rate`.
+
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| [`docs/user-guide.md`](docs/user-guide.md) | Using the dashboard and the rating form, running a tasting round, safety, FAQ |
+| [`docs/methodology.md`](docs/methodology.md) | Formulas and models: nutrition, PDCAAS, optimiser, taste model, next-trial picker, limits |
+| [`docs/api.md`](docs/api.md) | Every endpoint, with fields, examples, errors and environment variables |
+| [`docs/architecture.md`](docs/architecture.md) | Components, request flows, persistence and concurrency |
+| [`docs/deployment.md`](docs/deployment.md) | Render (live), AWS EC2, Bedrock, troubleshooting |
+| [`docs/development.md`](docs/development.md) | Local set-up, tests, adding ingredients, contributing |
+| [`data/README.md`](data/README.md) | Data labels, column dictionary, ratings schema, pre-pitch checklist |
+
+The [documentation index](docs/README.md) has a "where to start" table.
+
+## Project layout
+
+```
+mseto/      Engine and API (nutrition, optimiser, taste model, trial picker, explainer, ratings)
+web/        Dashboard and Taste Partner rating form (plain HTML, CSS and JavaScript)
+data/       Ingredients, reference pattern, ratings log, data labels
+scripts/    Synthetic demo ratings generator
+tests/      Engine and API tests
+docs/       Documentation
+```
 
 ## How the AI works
 
@@ -53,8 +80,11 @@ Every number carries a label: **measured, sourced, assumed or synthetic**. See [
 
 ## API
 
+Full request and response details are in [`docs/api.md`](docs/api.md). The API has no authentication.
+
 | Method | Path | Purpose |
 | --- | --- | --- |
+| GET | `/api/health` | Liveness check |
 | GET | `/api/ingredients` | Ingredients plus data labels and the reference pattern |
 | POST | `/api/optimise` | Targets in; returns trade-off blends, the 3 next trials, the githeri comparison and taste-model info |
 | POST | `/api/evaluate` | Nutrition, PDCAAS, cost and liking for any recipe |
@@ -62,6 +92,8 @@ Every number carries a label: **measured, sourced, assumed or synthetic**. See [
 | GET/POST | `/api/ratings` | Read or append Taste Partner ratings (1–5 for taste, texture and "would eat again") |
 
 ## Deployment
+
+A summary. See [`docs/deployment.md`](docs/deployment.md) for the full guide, including EC2 steps, systemd, Bedrock and troubleshooting.
 
 ### Render (live)
 
@@ -80,6 +112,7 @@ The app is deployed as a Render web service, **mseto-lab**, that builds from the
 
 - **Health check:** `GET /api/health` should return `{"ok": true, ...}`.
 - **Sleep:** the free plan spins the service down after about 15 minutes without traffic. The next request wakes it up, which takes about a minute.
+- **Speed:** "Design blends" (`/api/optimise`) took about 70 seconds on the free plan when measured on 27 Nov 2026. It is much faster locally. Run a design before a demo, or use a larger plan.
 - **Ratings are not persistent on Render.** The filesystem is ephemeral, so `data/ratings.csv` is reset to the committed version on every deploy, restart or spin-down. Export live ratings (`GET /api/ratings`) before redeploying. To keep them permanently, attach a persistent disk or move ratings into a database.
 - **Bedrock explanations:** `MSETO_BEDROCK_MODEL_ID` is not set on Render, so spec sheets use the deterministic template.
 

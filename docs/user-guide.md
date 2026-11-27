@@ -33,7 +33,7 @@ Open the dashboard at `/`.
 | Processing cost | KES 0–80 per kg | KES 20 per kg | Assumed cost of milling, mixing and packing. This is an assumption. |
 | Exclude groundnut / Exclude soy | checkboxes | off | Removes every ingredient with that allergen |
 
-Press **Design blends**. The search takes a few seconds, and longer on the free hosted demo.
+Press **Design blends**. The button shows "Optimising…" while it works. On the free hosted demo this takes **about 70 seconds** (measured on 27 Nov 2026), because the search is CPU-heavy and the free plan has little CPU. Do not press the button again or reload the page while it runs. On a typical laptop it is much faster.
 
 ### 2. Read the results
 
@@ -110,7 +110,7 @@ The form works on any phone browser. It does not need an account.
 
 Ratings are saved as **measured** data with your panel name. Use one form submission per taster per blend: the system does not stop duplicates.
 
-If you open `/rate` without a blend in the link, the form offers the current three suggested blends instead.
+If you open `/rate` without a blend in the link, the form runs the optimiser to offer the current three suggested blends instead. On the hosted demo that can take about a minute, so use the link from the dashboard when you can.
 
 ### On the hosted demo
 
