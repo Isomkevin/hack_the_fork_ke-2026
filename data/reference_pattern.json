@@ -1,0 +1,26 @@
+{
+  "name": "FAO/WHO 1991 scoring pattern, preschool child (2-5 years), mg amino acid per g protein",
+  "label": "SOURCED-FAO-WHO-1991",
+  "pattern": {
+    "his": 19,
+    "ile": 28,
+    "leu": 66,
+    "lys": 58,
+    "saa": 25,
+    "aaa": 63,
+    "thr": 34,
+    "trp": 11,
+    "val": 35
+  },
+  "names": {
+    "his": "Histidine",
+    "ile": "Isoleucine",
+    "leu": "Leucine",
+    "lys": "Lysine",
+    "saa": "Methionine + Cysteine",
+    "aaa": "Phenylalanine + Tyrosine",
+    "thr": "Threonine",
+    "trp": "Tryptophan",
+    "val": "Valine"
+  }
+}

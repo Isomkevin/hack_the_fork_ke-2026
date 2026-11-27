@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mseto Lab: AI blend design for complete-protein school meals</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header>
+  <h1>Mseto Lab</h1>
+  <span class="tag">AI blend design for affordable, complete-protein legume products · Hack the Fork Nairobi 2026 · Track 2</span>
+  <a href="/rate">Taste Partner rating form →</a>
+</header>
+
+<main>
+  <aside>
+    <div class="card">
+      <h2>1. Set your targets</h2>
+      <label>Min protein per portion <span class="val" id="v-protein"></span></label>
+      <input type="range" id="protein" min="8" max="30" step="0.5" value="15" />
+      <label>Min protein quality (PDCAAS) <span class="val" id="v-pdcaas"></span></label>
+      <input type="range" id="pdcaas" min="0.5" max="0.95" step="0.01" value="0.85" />
+      <label>Max cost per portion (KES) <span class="val" id="v-cost"></span></label>
+      <input type="range" id="cost" min="5" max="60" step="0.5" value="25" />
+      <label>Portion size, dry (g) <span class="val" id="v-portion"></span></label>
+      <input type="range" id="portion" min="50" max="200" step="5" value="100" />
+      <label>Processing cost (KES/kg, assumed) <span class="val" id="v-proc"></span></label>
+      <input type="range" id="proc" min="0" max="80" step="1" value="20" />
+      <h3>Allergens</h3>
+      <div class="check"><input type="checkbox" id="no-groundnut" /> <span>Exclude groundnut</span></div>
+      <div class="check"><input type="checkbox" id="no-soy" /> <span>Exclude soy</span></div>
+      <button id="run">Design blends</button>
+      <p class="muted" style="margin-top:10px">Protein quality is scored against the FAO/WHO amino-acid pattern for children aged 2–5.</p>
+    </div>
+
+    <div class="card">
+      <h2>Taste model</h2>
+      <div id="model-info" class="muted">Loading…</div>
+    </div>
+
+    <div class="card">
+      <h2>Data labels</h2>
+      <table class="datalabels">
+        <tr><td>Composition</td><td id="lab-comp">—</td></tr>
+        <tr><td>Amino acids</td><td id="lab-aa">—</td></tr>
+        <tr><td>Reference pattern</td><td id="lab-ref">—</td></tr>
+        <tr><td>Prices</td><td id="lab-price">—</td></tr>
+        <tr><td>Processing cost</td><td>ASSUMED</td></tr>
+        <tr><td>Taste ratings</td><td id="lab-ratings">—</td></tr>
+      </table>
+      <p class="muted">Every number carries one of four labels: measured, sourced, assumed or synthetic. See data/README.md.</p>
+    </div>
+  </aside>
+
+  <section>
+    <div class="card">
+      <p class="msg" id="message">Set targets and press <b>Design blends</b>.</p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Trade-offs: protein quality vs cost (bubble colour = predicted liking)</h2>
+      <div id="chart"></div>
+      <p class="legend">Each dot is a blend that meets every target. Grey diamond = githeri-style 50/50 beans and maize, for comparison. Click a dot or a row to open the blend.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. Next tasting round: what the Taste Partner should cook</h2>
+      <div class="trials" id="trials"></div>
+    </div>
+
+    <div class="card">
+      <h2>Candidate blends</h2>
+      <table>
+        <thead><tr><th>Blend</th><th>Protein g</th><th>PDCAAS</th><th>Quality protein g</th><th>KES / portion</th><th>Quality g / KES</th><th>Liking (1–5)</th><th>Allergens</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="card" id="detail" hidden>
+      <h2 id="d-title">Blend</h2>
+      <div class="grid2">
+        <div>
+          <h3>Recipe</h3>
+          <div id="d-recipe"></div>
+          <h3>Amino-acid scores vs child reference (1.0 = meets need)</h3>
+          <div id="d-aa"></div>
+        </div>
+        <div>
+          <h3>Nutrition per portion</h3>
+          <div class="label-box" id="d-label"></div>
+          <h3>Predicted liking</h3>
+          <div id="d-liking"></div>
+          <button class="secondary" id="d-spec">Generate spec sheet</button>
+          <div id="d-explain" class="explain" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Mseto Lab · built at Hack the Fork Nairobi 2026 · data labels in data/README.md · not a substitute for lab validation</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

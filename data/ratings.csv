@@ -1,0 +1,33 @@
+timestamp,blend_id,shares_json,panel,taste,texture,again,source
+2026-11-27T15:57:01+00:00,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo,4,3,4,synthetic
+2026-11-27T15:57:01+00:00,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo,5,2,3,synthetic
+2026-11-27T15:57:01+00:00,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo,4,4,4,synthetic
+2026-11-27T15:57:01+00:00,Bbea50-mai50,"{""beans"": 0.5, ""maize"": 0.5}",synthetic-demo,3,4,4,synthetic
+2026-11-27T15:57:01+00:00,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo,4,5,4,synthetic
+2026-11-27T15:57:01+00:00,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo,3,4,3,synthetic
+2026-11-27T15:57:01+00:00,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo,4,4,4,synthetic
+2026-11-27T15:57:01+00:00,Bcow40-gro20-mai40,"{""cowpea"": 0.4, ""groundnut"": 0.2, ""maize"": 0.4}",synthetic-demo,3,5,4,synthetic
+2026-11-27T15:57:01+00:00,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo,3,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo,3,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo,4,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bbea40-sor40-soy20,"{""beans"": 0.4, ""sorghum"": 0.4, ""soybean"": 0.2}",synthetic-demo,2,3,4,synthetic
+2026-11-27T15:57:01+00:00,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo,3,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo,4,4,4,synthetic
+2026-11-27T15:57:01+00:00,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo,3,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bmai20-mil30-pig50,"{""maize"": 0.2, ""millet"": 0.3, ""pigeonpea"": 0.5}",synthetic-demo,3,4,3,synthetic
+2026-11-27T15:57:01+00:00,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo,4,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo,4,2,3,synthetic
+2026-11-27T15:57:01+00:00,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo,3,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bama20-mai50-soy30,"{""amaranth"": 0.2, ""maize"": 0.5, ""soybean"": 0.3}",synthetic-demo,4,3,4,synthetic
+2026-11-27T15:57:01+00:00,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo,3,3,4,synthetic
+2026-11-27T15:57:01+00:00,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo,4,4,4,synthetic
+2026-11-27T15:57:01+00:00,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo,3,3,4,synthetic
+2026-11-27T15:57:01+00:00,Bbea30-cow30-mai40,"{""beans"": 0.3, ""cowpea"": 0.3, ""maize"": 0.4}",synthetic-demo,4,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo,3,4,3,synthetic
+2026-11-27T15:57:01+00:00,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo,4,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo,4,3,4,synthetic
+2026-11-27T15:57:01+00:00,Bbea35-gro25-sor40,"{""beans"": 0.35, ""groundnut"": 0.25, ""sorghum"": 0.4}",synthetic-demo,3,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo,2,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo,3,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo,3,3,3,synthetic
+2026-11-27T15:57:01+00:00,Bcow50-mil50,"{""cowpea"": 0.5, ""millet"": 0.5}",synthetic-demo,3,2,2,synthetic

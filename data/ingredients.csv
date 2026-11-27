@@ -1,0 +1,10 @@
+id,name,group,protein_g,energy_kcal,iron_mg,zinc_mg,his,ile,leu,lys,saa,aaa,thr,trp,val,digestibility,price_kes_per_kg,allergen,max_share,composition_label,amino_label,price_label
+beans,Common beans (dry),legume,22.0,335,5.0,2.8,30,44,80,69,21,85,42,12,52,0.78,160,,0.8,ASSUMED-verify-KenFCT2018,REFERENCE-verify-FAO-INFOODS,ASSUMED-replace-with-market-data
+cowpea,Cowpea (dry),legume,23.0,340,6.0,3.4,31,41,76,68,26,82,38,11,48,0.80,150,,0.8,ASSUMED-verify-KenFCT2018,REFERENCE-verify-FAO-INFOODS,ASSUMED-replace-with-market-data
+pigeonpea,Pigeon pea (dry),legume,21.0,343,5.2,2.8,36,36,72,70,22,95,36,9,44,0.78,170,,0.8,ASSUMED-verify-KenFCT2018,REFERENCE-verify-FAO-INFOODS,ASSUMED-replace-with-market-data
+groundnut,Groundnut (raw),legume,25.0,567,2.5,3.2,25,35,65,36,25,92,28,10,42,0.88,300,groundnut,0.3,ASSUMED-verify-KenFCT2018,REFERENCE-verify-FAO-INFOODS,ASSUMED-replace-with-market-data
+soybean,Soybean (dry),legume,36.0,446,15.7,4.9,26,46,78,63,28,88,39,13,48,0.90,140,soy,0.5,ASSUMED-verify-KenFCT2018,REFERENCE-verify-FAO-INFOODS,ASSUMED-replace-with-market-data
+maize,Maize (whole meal),cereal,9.0,360,2.5,2.0,29,36,125,27,40,87,37,7,48,0.85,60,,0.7,ASSUMED-verify-KenFCT2018,REFERENCE-verify-FAO-INFOODS,ASSUMED-replace-with-market-data
+sorghum,Sorghum (whole grain),cereal,10.6,339,3.4,1.7,22,39,133,21,30,85,32,11,50,0.75,80,,0.6,ASSUMED-verify-KenFCT2018,REFERENCE-verify-FAO-INFOODS,ASSUMED-replace-with-market-data
+millet,Finger millet,cereal,7.3,336,3.9,2.3,23,40,95,30,49,95,39,15,60,0.80,140,,0.5,ASSUMED-verify-KenFCT2018,REFERENCE-verify-FAO-INFOODS,ASSUMED-replace-with-market-data
+amaranth,Amaranth (grain),pseudocereal,14.0,371,7.6,2.9,26,38,56,55,40,80,37,13,45,0.80,250,,0.3,ASSUMED-verify-KenFCT2018,REFERENCE-verify-FAO-INFOODS,ASSUMED-replace-with-market-data
