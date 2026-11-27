@@ -13,6 +13,8 @@ best blend → tender-ready spec sheet (recipe, nutrition label, cost, allergens
 
 100% plant-based, for human food. No insects, no animal feed.
 
+**Live demo:** https://mseto-lab.onrender.com (Taste Partner rating form: https://mseto-lab.onrender.com/rate). Hosted on Render's free plan, so the first load after a quiet period can take about a minute. See [Deployment](#deployment).
+
 ## Quick start
 
 ```bash
@@ -59,11 +61,39 @@ Every number carries a label: **measured, sourced, assumed or synthetic**. See [
 | POST | `/api/spec` | Spec sheet: recipe per portion and per 10 kg batch, nutrition label, explanation, limits |
 | GET/POST | `/api/ratings` | Read or append Taste Partner ratings (1–5 for taste, texture and "would eat again") |
 
-## Deploying on the hackathon AWS account
+## Deployment
 
-- **Quickest:** an EC2 instance (Amazon Linux or Ubuntu) running `git clone` → `pip install -r requirements.txt` → `uvicorn mseto.api:app --host 0.0.0.0 --port 8000`. Open port 8000 in the security group.
-- **Bedrock:** set `MSETO_BEDROCK_MODEL_ID` (a text model enabled in your account) and `AWS_REGION`. If the call fails, the app falls back to the template, so the demo never breaks.
-- **Export everything to GitHub or a USB drive before AWS access expires on Sunday 29 Nov at 10:30.**
+### Render (live)
+
+The app is deployed as a Render web service, **mseto-lab**, that builds from the `main` branch of this repo.
+
+| Setting | Value |
+| --- | --- |
+| URL | https://mseto-lab.onrender.com |
+| Dashboard | https://dashboard.render.com/web/srv-dc4r5uei0phs73baiim0 |
+| Runtime | Python |
+| Region | Singapore |
+| Plan | Free |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `uvicorn mseto.api:app --host 0.0.0.0 --port $PORT` |
+| Auto-deploy | On every push to `main` |
+
+- **Health check:** `GET /api/health` should return `{"ok": true, ...}`.
+- **Sleep:** the free plan spins the service down after about 15 minutes without traffic. The next request wakes it up, which takes about a minute.
+- **Ratings are not persistent on Render.** The filesystem is ephemeral, so `data/ratings.csv` is reset to the committed version on every deploy, restart or spin-down. Export live ratings (`GET /api/ratings`) before redeploying. To keep them permanently, attach a persistent disk or move ratings into a database.
+- **Bedrock explanations:** `MSETO_BEDROCK_MODEL_ID` is not set on Render, so spec sheets use the deterministic template.
+
+### AWS EC2 (not yet deployed)
+
+The original plan was an EC2 instance (Amazon Linux or Ubuntu) running `git clone` → `pip install -r requirements.txt` → `uvicorn mseto.api:app --host 0.0.0.0 --port 8000`, with port 8000 open in the security group. This has not been set up. The IAM user used for the hackathon work (`claude-code-bedrock-dev`) cannot launch EC2 instances, so an account with EC2 permissions is needed first.
+
+### Bedrock (optional)
+
+Set `MSETO_BEDROCK_MODEL_ID` (a text model enabled in your account) and `AWS_REGION` to have the explainer call Amazon Bedrock. If the call fails, the app falls back to the template, so the demo never breaks.
+
+### Before the AWS access expires
+
+Export everything to GitHub or a USB drive before AWS access expires on **Sunday 29 Nov at 10:30**.
 
 ## Limits, stated openly
 
@@ -71,6 +101,7 @@ Every number carries a label: **measured, sourced, assumed or synthetic**. See [
 - PDCAAS uses reference amino-acid and digestibility values, not measurements of Kenyan varieties.
 - Texture, cooking behaviour and shelf life are not modelled or lab-validated.
 - Taste predictions are only as good as the ratings collected; a pilot panel is a small sample.
+- The live Render demo runs on a free plan: it sleeps when idle, and ratings submitted there are lost on redeploy unless exported first (see [Deployment](#deployment)).
 
 ## Safety at tastings
 

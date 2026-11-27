@@ -28,3 +28,5 @@ The taste-rating log. Every row has a `source` column:
 - `measured`: real ratings collected from a Taste Partner. Record the panel (who tasted) and the date.
 
 To start fresh with only real data, delete the synthetic rows.
+
+**Persistence:** on the hosted Render demo, the filesystem is ephemeral. Ratings submitted through `/rate` are kept only until the next deploy, restart or spin-down, which then restores the committed `ratings.csv`. Export live ratings with `GET /api/ratings` (JSON) before redeploying, then convert the rows back into this CSV to keep them.
