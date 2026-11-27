@@ -4,10 +4,15 @@ Mseto Lab is an AI blend-design tool for affordable, complete-protein legume pro
 
 Live demo: https://mseto-lab.onrender.com
 
+Demo video (2 minutes): [watch on YouTube](https://youtu.be/-L3B26m9-9M)
+
+[![Mseto Lab product demo](https://img.youtube.com/vi/-L3B26m9-9M/hqdefault.jpg)](https://youtu.be/-L3B26m9-9M)
+
 ## Where to start
 
 | I want to… | Read |
 | --- | --- |
+| See the product working in two minutes | [Demo video](https://youtu.be/-L3B26m9-9M) |
 | Understand the project in two minutes | [Project README](../README.md) |
 | Use the dashboard or run a tasting | [User guide](user-guide.md) |
 | Understand how the numbers are calculated and how far to trust them | [Methodology](methodology.md) |

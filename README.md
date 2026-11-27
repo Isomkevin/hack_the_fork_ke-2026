@@ -13,6 +13,12 @@ best blend → impact per child and programme → printable tender sheet
 
 100% plant-based, for human food. No insects, no animal feed.
 
+## Demo video
+
+[![Mseto Lab product demo, 2 minutes](https://img.youtube.com/vi/-L3B26m9-9M/hqdefault.jpg)](https://youtu.be/-L3B26m9-9M)
+
+**[Watch the 2-minute product demo](https://youtu.be/-L3B26m9-9M)**: designing blends, the learning view, impact per child, a blind tasting session, the Kiswahili cooking card, rating on a phone (including offline) and the tender sheet. Recorded from the live app. Demo taste data is synthetic, and the phone ratings shown were entered during the recording.
+
 **Live demo:** https://mseto-lab.onrender.com (Taste Partner rating form: https://mseto-lab.onrender.com/rate). Hosted on Render's free plan, so the first load after a quiet period can take about a minute. See [Deployment](#deployment).
 
 ## Quick start
@@ -44,6 +50,7 @@ uvicorn mseto.api:app --host 0.0.0.0 --port 8000
 
 | Document | Contents |
 | --- | --- |
+| [Demo video](https://youtu.be/-L3B26m9-9M) | 2-minute captioned walkthrough of the app |
 | [`docs/DEMO.md`](docs/DEMO.md) | 4-minute demo click-path and rehearsed jury answers (v2) |
 | [`docs/user-guide.md`](docs/user-guide.md) | Using the dashboard and the rating form, running a tasting round, safety, FAQ |
 | [`docs/methodology.md`](docs/methodology.md) | Formulas and models: nutrition, PDCAAS, optimiser, taste model, next-trial picker, limits |

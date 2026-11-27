@@ -7,6 +7,8 @@ Two people use Mseto Lab:
 
 Live demo: https://mseto-lab.onrender.com
 
+Video walkthrough (2 minutes): [watch on YouTube](https://youtu.be/-L3B26m9-9M). It shows the dashboard, creating a blind tasting session, the cooking card and the phone rating form in Kiswahili.
+
 ## The loop
 
 ```
