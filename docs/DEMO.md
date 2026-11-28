@@ -2,12 +2,15 @@
 
 The guide's order is problem, solution, live demo, scaling. The timer cuts you off at 4:00.
 
+**Slides:** [pitch deck on Google Slides](https://docs.google.com/presentation/d/1doPiiUikXa4Syew56vxS1DajmexpGaMTEwdbazOCWVE/edit?usp=sharing) (speaker notes carry the timings; [PowerPoint copy](Mseto_Lab_Pitch_Deck.pptx)).
+
 **Recorded version:** [2-minute demo video](https://youtu.be/-L3B26m9-9M). It follows this click path and is the backup if the live demo fails.
 
 ## Before you go on stage
 - [ ] App running (AWS URL or laptop), opened on the **Design** tab, run once on the venue Wi-Fi.
 - [ ] Real Taste Partner ratings loaded, with synthetic rows removed or clearly labelled.
 - [ ] A tender sheet already printed to PDF, as a backup.
+- [ ] Pitch deck open in presenter view, placeholders filled in ([Team name], [Taste Partner], processor fee): [Google Slides](https://docs.google.com/presentation/d/1doPiiUikXa4Syew56vxS1DajmexpGaMTEwdbazOCWVE/edit?usp=sharing)
 - [x] A backup screen recording of this click path: [https://youtu.be/-L3B26m9-9M](https://youtu.be/-L3B26m9-9M)
 - [ ] Every team member has filled in the post-hackathon form.
 

@@ -13,6 +13,10 @@ best blend → impact per child and programme → printable tender sheet
 
 100% plant-based, for human food. No insects, no animal feed.
 
+## Pitch deck
+
+**[Open the pitch deck (Google Slides)](https://docs.google.com/presentation/d/1doPiiUikXa4Syew56vxS1DajmexpGaMTEwdbazOCWVE/edit?usp=sharing)**: the 12-slide, 4-minute pitch with timed speaker notes. A PowerPoint copy is in [`docs/Mseto_Lab_Pitch_Deck.pptx`](docs/Mseto_Lab_Pitch_Deck.pptx).
+
 ## Demo video
 
 [![Mseto Lab product demo, 2 minutes](https://img.youtube.com/vi/-L3B26m9-9M/hqdefault.jpg)](https://youtu.be/-L3B26m9-9M)
@@ -50,6 +54,7 @@ uvicorn mseto.api:app --host 0.0.0.0 --port 8000
 
 | Document | Contents |
 | --- | --- |
+| [Pitch deck (Google Slides)](https://docs.google.com/presentation/d/1doPiiUikXa4Syew56vxS1DajmexpGaMTEwdbazOCWVE/edit?usp=sharing) | 12-slide, 4-minute pitch with speaker notes ([.pptx copy](docs/Mseto_Lab_Pitch_Deck.pptx)) |
 | [Demo video](https://youtu.be/-L3B26m9-9M) | 2-minute captioned walkthrough of the app |
 | [`docs/DEMO.md`](docs/DEMO.md) | 4-minute demo click-path and rehearsed jury answers (v2) |
 | [`docs/user-guide.md`](docs/user-guide.md) | Using the dashboard and the rating form, running a tasting round, safety, FAQ |

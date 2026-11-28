@@ -4,6 +4,8 @@ Mseto Lab is an AI blend-design tool for affordable, complete-protein legume pro
 
 Live demo: https://mseto-lab.onrender.com
 
+Pitch deck: [Google Slides](https://docs.google.com/presentation/d/1doPiiUikXa4Syew56vxS1DajmexpGaMTEwdbazOCWVE/edit?usp=sharing) · [PowerPoint copy](Mseto_Lab_Pitch_Deck.pptx)
+
 Demo video (2 minutes): [watch on YouTube](https://youtu.be/-L3B26m9-9M)
 
 [![Mseto Lab product demo](https://img.youtube.com/vi/-L3B26m9-9M/hqdefault.jpg)](https://youtu.be/-L3B26m9-9M)
@@ -12,6 +14,7 @@ Demo video (2 minutes): [watch on YouTube](https://youtu.be/-L3B26m9-9M)
 
 | I want to… | Read |
 | --- | --- |
+| See the pitch | [Pitch deck (Google Slides)](https://docs.google.com/presentation/d/1doPiiUikXa4Syew56vxS1DajmexpGaMTEwdbazOCWVE/edit?usp=sharing) |
 | See the product working in two minutes | [Demo video](https://youtu.be/-L3B26m9-9M) |
 | Understand the project in two minutes | [Project README](../README.md) |
 | Use the dashboard or run a tasting | [User guide](user-guide.md) |
